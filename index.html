@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Mubashir — Online Store</title>
+  <style>
+    :root{--bg:#0d1522;--panel:#142235;--panel2:#1b2d43;--text:#f4f7fb;--muted:#aebdce;--accent:#55d6be;--ink:#08211e;--line:#2b4058}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(ellipse at 80% -10%,#24455a 0,transparent 38%),var(--bg)}
+    a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button,a{transition:.18s}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:20;background:#0d1522e8;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:24px;font-weight:950}.brand span{color:var(--accent)}
+    .navlinks{display:flex;gap:22px;color:#d4deea;font-size:14px}.navlinks a:hover,.navlinks a.active{color:var(--accent)}
+    .actions{display:flex;align-items:center;gap:10px}.cartbtn,.btn{border:0;border-radius:11px;padding:12px 17px;font-weight:900;cursor:pointer}
+    .cartbtn{border:1px solid var(--line);background:#ffffff08}.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:var(--ink);box-shadow:0 8px 24px #55d6be28}.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}.btn.ghost{background:#ffffff08;color:var(--text);border:1px solid var(--line);box-shadow:none}
+    .hero{min-height:520px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;padding:70px 0}.eyebrow{color:var(--accent);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+    h1{font-size:clamp(44px,6vw,72px);line-height:1.02;letter-spacing:-3px;margin:18px 0}.shine{color:var(--accent)}.hero p{max-width:530px;color:var(--muted);line-height:1.8}
+    .heroactions{display:flex;gap:12px;margin-top:26px}.trust{display:flex;gap:28px;margin-top:30px;color:var(--muted);font-size:12px}.trust b{display:block;color:var(--text);margin-bottom:4px;font-size:14px}
+    .visual{height:410px;display:grid;place-items:center;position:relative}.orb{width:290px;height:290px;border-radius:38% 62% 56% 44%;background:radial-gradient(circle at 30% 25%,#d6fff4,#55d6be 30%,#237c79 62%,#122a3b 78%);box-shadow:inset -25px -25px 50px #07151dcc,0 40px 80px #55d6be30;display:grid;place-items:center;font-family:Georgia,serif;font-size:170px;font-weight:bold;color:#eafff9;animation:float 6s ease-in-out infinite}
+    @keyframes float{50%{transform:translateY(-12px)}}.floatcard{position:absolute;border:1px solid #ffffff20;border-radius:14px;background:#263c50ed;padding:13px 16px;box-shadow:0 22px 55px #02081280}.floatcard strong{display:block;color:var(--accent);font-size:14px}.floatcard small{color:var(--muted)}.fc1{top:50px;right:0}.fc2{bottom:45px;left:0}
+    section{padding:58px 0}.sectionhead{display:flex;align-items:end;justify-content:space-between;margin-bottom:25px}.sectionhead h2{font-size:34px;margin:8px 0}.sectionhead p{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{overflow:hidden;border:1px solid var(--line);border-radius:18px;background:linear-gradient(150deg,var(--panel2),var(--panel))}
+    .productart{height:190px;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#31536a,#1a2b40 60%,#132033);font-size:72px}.productinfo{padding:17px}.tag{color:var(--accent);font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase}.productinfo h3{margin:8px 0}.productinfo p{min-height:42px;color:var(--muted);font-size:13px;line-height:1.6}.bottom{display:flex;align-items:center;justify-content:space-between}.price{font-weight:950}.add{border:1px solid #55d6be55;background:#55d6be18;color:var(--accent);border-radius:9px;padding:9px 11px;cursor:pointer;font-weight:900}
+    .panel{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,var(--panel2),var(--panel));padding:26px}.aboutgrid{display:grid;grid-template-columns:1fr 1fr;gap:35px}.aboutgrid p{color:var(--muted);line-height:1.8}.points{display:grid;grid-template-columns:1fr 1fr;gap:10px}.point{padding:13px;border-radius:11px;background:#ffffff08}.point b{display:block;color:var(--accent);margin-bottom:4px}.point small{color:var(--muted)}
+    .field{display:grid;gap:6px;margin:12px 0}.field label{color:var(--muted);font-size:12px;font-weight:800}.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#0d1928;color:var(--text);padding:11px 12px}.field textarea{min-height:75px}
+    .cartrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.qty{display:flex;align-items:center;gap:8px}.qty button{border:1px solid var(--line);background:#ffffff08;color:var(--text);border-radius:8px;padding:7px 9px;cursor:pointer}
+    .wa{position:fixed;right:18px;bottom:18px;z-index:30;border-radius:99px;background:#20c56b;color:#061b0e;padding:13px 17px;font-weight:950;box-shadow:0 12px 35px #20c56b44}.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,100px);opacity:0;background:var(--accent);color:var(--ink);border-radius:99px;padding:12px 18px;font-weight:900;transition:.3s}.toast.show{transform:translate(-50%,0);opacity:1}
+    footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between}
+    @media(max-width:800px){nav{height:auto;flex-wrap:wrap;padding:12px 0}.navlinks{order:3;width:100%;overflow:auto}.hero{grid-template-columns:1fr;padding:50px 0}.visual{height:330px}.orb{width:240px;height:240px;font-size:140px}.grid,.aboutgrid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.wrap{width:calc(100% - 28px)}.navlinks{display:none}.actions .btn{display:none}.hero{padding:40px 0}.visual{height:280px}.orb{width:205px;height:205px;font-size:120px}.floatcard{font-size:11px}.grid,.aboutgrid{grid-template-columns:1fr}.sectionhead{align-items:flex-start;flex-direction:column}.heroactions{flex-wrap:wrap}.trust{flex-wrap:wrap}.foot{flex-direction:column;gap:8px}.points{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="brand" href="#home">MUBASHIR<span>.</span></a>
+  <div class="navlinks"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#cart">Cart</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  <div class="actions"><a class="cartbtn" href="#cart">🛍️ Cart <b id="cartCount">0</b></a><a class="btn" id="loginBtn" href="#checkout" style="padding:9px 13px">Checkout</a></div>
+</nav></div></header>
+
+<main>
+  <section id="home"><div class="wrap hero">
+    <div><span class="eyebrow">A better way to shop</span><h1>Discover your<br><span class="shine">next favourite.</span></h1><p>Welcome to Mubashir — your online shopping destination. Explore our collection and order directly with us on WhatsApp.</p><div class="heroactions"><a class="btn" href="#shop">Explore collection →</a><a class="btn ghost" href="#about">Discover Mubashir</a></div><div class="trust"><div><b>✨ Curated picks</b>Worth discovering</div><div><b>💬 Easy ordering</b>WhatsApp support</div></div></div>
+    <div class="visual"><div class="orb">M</div><div class="floatcard fc1"><strong>THE MUBASHIR EDIT</strong><small>Everyday favourites</small></div><div class="floatcard fc2"><strong>SHOP WITH EASE</strong><small>Personal support</small></div></div>
+  </div></section>
+
+  <section id="shop"><div class="wrap"><div class="sectionhead"><div><span class="eyebrow">The collection</span><h2>Our products</h2></div><p>Browse featured products.</p></div><div class="grid" id="products"></div></div></section>
+
+  <section id="cart"><div class="wrap" style="max-width:760px"><div class="sectionhead"><div><span class="eyebrow">Your selection</span><h2>Shopping cart</h2></div></div><div class="panel"><div id="cartList"></div><h3 id="cartTotal">Total: Rs. 0</h3><a class="btn" href="#checkout">Proceed to checkout →</a></div></div></section>
+
+  <section id="checkout"><div class="wrap" style="max-width:620px"><div class="sectionhead"><div><span class="eyebrow">Order details</span><h2>Checkout</h2></div></div><div class="panel"><div id="summary"></div><form id="buyForm"><div class="field"><label>Full name</label><input id="name" required></div><div class="field"><label>Phone number</label><input id="phone" required type="tel" pattern="[0-9+ ]{10,15}" placeholder="03001234567"></div><div class="field"><label>Delivery address</label><textarea id="address" required></textarea></div><button class="btn" type="submit">Order on WhatsApp ↗</button></form></div></div></section>
+
+  <section id="about"><div class="wrap aboutgrid"><div><span class="eyebrow">A little about us</span><h2 style="font-size:36px">Shopping made<br><span class="shine">simple and personal.</span></h2><p>Mubashir is building an easy, friendly online shopping experience. Browse featured picks and contact us directly for availability, pricing and delivery.</p></div><div class="panel"><h3>Why shop with Mubashir?</h3><p>Get in touch directly and we’ll help you with your questions and order details.</p><div class="points"><div class="point"><b>01 / Easy</b><small>Simple WhatsApp ordering</small></div><div class="point"><b>02 / Personal</b><small>Direct support</small></div><div class="point"><b>03 / Flexible</b><small>Ask about options</small></div><div class="point"><b>04 / Friendly</b><small>We’re here to help</small></div></div></div></div></section>
+
+  <section id="contact"><div class="wrap"><div class="sectionhead"><div><span class="eyebrow">Get in touch</span><h2>Let's talk shopping.</h2></div></div><div class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:20px"><div><h3>Mubashir Online Shop</h3><p style="color:var(--muted);margin:0">WhatsApp: 0308 4047896</p></div><a class="btn" href="https://wa.me/923084047896" target="_blank" rel="noopener">Chat with us ↗</a></div></div></section>
+</main>
+
+<footer><div class="wrap foot"><span>© <span id="year"></span> Mubashir. All rights reserved.</span><span>Made for a better online shopping experience.</span></div></footer>
+<a class="wa" href="https://wa.me/923084047896?text=Assalam%20o%20Alaikum%2C%20Mubashir!" target="_blank" rel="noopener">☏ WhatsApp us</a>
+<div class="toast" id="toast"></div>
+<script>
+  const products=[
+    {id:1,name:"Classic Timepiece",price:2499,icon:"⌚",category:"Everyday style",desc:"A clean, timeless look for everyday wear."},
+    {id:2,name:"Wireless Headphones",price:3499,icon:"🎧",category:"Tech favourite",desc:"Enjoy your music with a comfortable fit."},
+    {id:3,name:"Urban Sunglasses",price:1299,icon:"🕶️",category:"New season",desc:"A versatile accessory to complete your look."}
+  ];
+  let cart={};
+  try{cart=JSON.parse(localStorage.getItem("mubashirCart"))||{} }catch(e){cart={}}
+  const money=n=>"Rs. "+Number(n).toLocaleString("en-PK");
+  function save(){localStorage.setItem("mubashirCart",JSON.stringify(cart))}
+  function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+  function renderProducts(){
+    document.getElementById("products").innerHTML=products.map(p=>`<article class="card"><div class="productart">${p.icon}</div><div class="productinfo"><span class="tag">${escapeHtml(p.category)}</span><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.desc)}</p><div class="bottom"><span class="price">${money(p.price)}</span><button class="add" onclick="add(${p.id})">Add to cart</button></div></div></article>`).join("");
+  }
+  function selected(){return products.filter(p=>cart[p.id]).map(p=>({...p,qty:cart[p.id]}))}
+  function total(){return selected().reduce((sum,p)=>sum+p.price*p.qty,0)}
+  function add(id){cart[id]=(cart[id]||0)+1;save();renderCart();toast("Added to cart")}
+  function change(id,delta){cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];save();renderCart()}
+  function remove(id){delete cart[id];save();renderCart()}
+  function renderCart(){
+    const items=selected(),list=document.getElementById("cartList");
+    list.innerHTML=items.length?items.map(p=>`<div class="cartrow"><span><b>${escapeHtml(p.name)}</b><br>${money(p.price*p.qty)}</span><span class="qty"><button onclick="change(${p.id},-1)">−</button>${p.qty}<button onclick="change(${p.id},1)">+</button><button onclick="remove(${p.id})">Remove</button></span></div>`).join(""):"<p style='color:var(--muted)'>Your cart is empty.</p>";
+    document.getElementById("cartCount").textContent=items.reduce((n,p)=>n+p.qty,0);
+    document.getElementById("cartTotal").textContent="Total: "+money(total());
+    document.getElementById("summary").innerHTML=items.length?items.map(p=>`<div class="cartrow"><span>${escapeHtml(p.name)} × ${p.qty}</span><span>${money(p.price*p.qty)}</span></div>`).join("")+`<h3>Total: ${money(total())}</h3>`:"<p style='color:var(--muted)'>Your cart is empty.</p>";
+  }
+  function toast(message){const el=document.getElementById("toast");el.textContent=message;el.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove("show"),1900)}
+  document.getElementById("buyForm").addEventListener("submit",e=>{
+    e.preventDefault();const items=selected();if(!items.length){toast("Your cart is empty");return}
+    const msg="New order:\n"+items.map(p=>`${p.name} x ${p.qty} = ${money(p.price*p.qty)}`).join("\n")+"\nTotal: "+money(total())+"\nName: "+document.getElementById("name").value+"\nPhone: "+document.getElementById("phone").value+"\nAddress: "+document.getElementById("address").value;
+    window.open("https://wa.me/923084047896?text="+encodeURIComponent(msg),"_blank");
+  });
+  document.getElementById("year").textContent=new Date().getFullYear();
+  renderProducts();renderCart();
+  window.addEventListener("scroll",()=>{
+    const sections=[...document.querySelectorAll("section[id]")];
+    const current=sections.reduce((a,s)=>Math.abs(s.getBoundingClientRect().top)<Math.abs(a.getBoundingClientRect().top)?s:a,sections[0]);
+    document.querySelectorAll(".navlinks a").forEach(a=>a.classList.toggle("active",a.hash==="#"+current.id));
+  });
+</script>
+</body>
+</html>
